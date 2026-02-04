@@ -1,0 +1,17 @@
+{
+  "name": "Study Copilot - AI Tutor",
+  "short_name": "StudyCopilot",
+  "description": "Your Context-Aware AI Study Assistant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#00F3FF",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "images/logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png"
+    }
+  ]
+}
