@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Study Copilot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+</head>
+
+<body class="min-h-screen p-4 flex flex-col">
+    <header class="text-center mb-8">
+        <div class="glass-effect rounded-2xl p-6 max-w-7xl mx-auto flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                <div
+                    class="w-10 h-10 rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg">
+                    <i class="fas fa-graduation-cap text-black text-lg font-bold"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-white">Study Copilot</h1>
+            </a>
+            <a href="../index.html"
+                class="glass-effect px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-all text-sm font-semibold border border-white/10">
+                <i class="fas fa-arrow-left mr-2"></i>Back to App
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto w-full glass-effect rounded-2xl p-8 mb-8 flex-1">
+        <h1 class="text-3xl font-bold text-white mb-6">Privacy Policy</h1>
+        <div class="prose prose-invert max-w-none text-white/80 space-y-6">
+            <p>Last updated: Feb 04, 2026</p>
+
+            <section>
+                <h2 class="text-xl font-bold text-white mb-2">1. Overview</h2>
+                <p>Study Copilot ("we", "our", or "us") is designed with a "Privacy First" philosophy. We believe your
+                    study data and API keys belong to you, and you alone.</p>
+            </section>
+
+            <section>
+                <h2 class="text-xl font-bold text-white mb-2">2. Data Storage</h2>
+                <p><strong>We do not collect any personal data.</strong></p>
+                <ul class="list-disc pl-5">
+                    <li><strong>API Keys:</strong> Your Gemini and Cerebras API keys are stored exclusively in your
+                        browser's <code>localStorage</code>. They are never transmitted to our servers (because we don't
+                        have any!). They are sent directly from your browser to Google or Cerebras APIs.</li>
+                    <li><strong>Chat History:</strong> Your conversation history is stored locally on your device.
+                        Clearing your browser cache or clicking "Clear History" deletes it permanently.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-xl font-bold text-white mb-2">3. Third-Party Services</h2>
+                <p>We use the following third-party APIs to provide functionality:</p>
+                <ul class="list-disc pl-5">
+                    <li><strong>Google Gemini API:</strong> When you send a message, it is processed by Google. Please
+                        refer to <a href="https://policies.google.com/privacy" class="text-emerald-400 underline"
+                            target="_blank">Google's Privacy Policy</a>.</li>
+                    <li><strong>Cerebras API:</strong> When used, data is processed by Cerebras. Please refer to <a
+                            href="https://cerebras.ai/privacy" class="text-purple-400 underline"
+                            target="_blank">Cerebras' Privacy Policy</a>.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-xl font-bold text-white mb-2">4. User Rights</h2>
+                <p>Since we do not store your data, there is no need to request deletion from us—you are in full
+                    control. Simply clear your browser data to wipe all traces of usage.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="text-center text-white/40 text-sm py-4 mt-auto border-t border-white/5">
+        &copy; 2026 Study Copilot. Powered by The PenTrix.
+    </footer>
+</body>
+
+</html>

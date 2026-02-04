@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Copilot - Engineered for Academic Excellence</title>
+
+    <!-- External Libraries & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+
+    <!-- File Extraction Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+    <!-- Modular CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/markdown.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <!-- Modular JS -->
+    <script type="module" src="js/main.js" defer></script>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+    }
+    </script>
+</head>
+
+<body class="min-h-screen p-4">
+    <!-- API Key Configuration Modal -->
+    <div id="api-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="glass-effect rounded-2xl p-8 max-w-2xl w-full mx-auto transform transition-all">
+            <div class="text-center mb-6">
+                <div
+                    class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-gray-800 to-black flex items-center justify-center border-2 border-emerald-400">
+                    <i class="fas fa-robot text-emerald-400 text-3xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-primary mb-2">Setup AI Providers</h2>
+                <p class="text-secondary">Configure one or both AI providers to unlock AI-powered learning</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Cerebras API Configuration -->
+                <div class="glass-dark rounded-xl p-4 border border-purple-400/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div
+                            class="w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-purple-700 flex items-center justify-center">
+                            <i class="fas fa-bolt text-white text-sm"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Cerebras AI</h3>
+                        <span class="text-xs bg-purple-500/20 text-purple-300 px-2 py-1 rounded-full ml-auto">Fast
+                            Inference</span>
+                    </div>
+                    <label for="cerebras-api-key-input" class="block text-white font-semibold mb-2 text-sm">Cerebras API
+                        Key:</label>
+                    <input type="password" id="cerebras-api-key-input" placeholder="Enter your Cerebras API key..."
+                        class="w-full bg-black/60 rounded-lg px-4 py-3 text-white placeholder-white/60 border border-purple-400/50 focus:outline-none focus:border-purple-400 focus:bg-black/80 transition-all focus:shadow-lg focus:shadow-purple-400/20">
+                    <p class="text-white/60 text-xs mt-2">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Get your free API key from
+                        <a href="https://cloud.cerebras.ai/" target="_blank" rel="noopener noreferrer"
+                            class="text-purple-300 hover:text-purple-200 underline">Cerebras Cloud</a>
+                    </p>
+                </div>
+
+                <!-- Gemini API Configuration -->
+                <div class="glass-dark rounded-xl p-4 border border-emerald-400/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div
+                            class="w-8 h-8 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700 flex items-center justify-center">
+                            <i class="fas fa-brain text-white text-sm"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Google Gemini</h3>
+                        <span
+                            class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded-full ml-auto">Powerful</span>
+                    </div>
+                    <label for="gemini-api-key-input" class="block text-white font-semibold mb-2 text-sm">Gemini API
+                        Key:</label>
+                    <input type="password" id="gemini-api-key-input" placeholder="Enter your Gemini API key..."
+                        class="w-full bg-black/60 rounded-lg px-4 py-3 text-white placeholder-white/60 border border-emerald-400/50 focus:outline-none focus:border-emerald-400 focus:bg-black/80 transition-all focus:shadow-lg focus:shadow-emerald-400/20">
+                    <p class="text-white/60 text-xs mt-2">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Get your free API key from
+                        <a href="https://makersuite.google.com/app/apikey" target="_blank" rel="noopener noreferrer"
+                            class="text-emerald-300 hover:text-emerald-200 underline">Google AI Studio</a>
+                    </p>
+                </div>
+
+                <div class="flex gap-3">
+                    <button id="connect-api-btn"
+                        class="flex-1 btn-primary bg-emerald-500 hover:bg-emerald-600 rounded-lg py-3 text-black font-semibold transition-all hover:shadow-lg hover:shadow-emerald-400/20">
+                        <i class="fas fa-plug mr-2"></i>Connect
+                    </button>
+                    <button id="demo-mode-btn"
+                        class="flex-1 bg-gray-700 hover:bg-gray-600 rounded-lg py-3 text-white font-semibold transition-all border border-emerald-400/30 hover:border-emerald-400/60">
+                        <i class="fas fa-play mr-2"></i>Demo Mode
+                    </button>
+                </div>
+
+                <div class="text-center text-secondary text-xs">
+                    <p><i class="fas fa-lock mr-1"></i>Your API keys are stored locally and never sent to any server</p>
+                    <p class="mt-1">Configure one or both providers. If both are set, Cerebras will be used as primary.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="mb-8">
+        <div class="glass-effect rounded-2xl p-6 max-w-7xl mx-auto">
+            <div class="flex items-center justify-between gap-4">
+                <!-- Left: Brand -->
+                <div class="flex items-center gap-6">
+                    <div
+                        class="w-24 h-24 rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-400/30 overflow-hidden relative">
+                        <img src="images/logo.png" alt="Logo" class="w-full h-full object-cover hidden"
+                            onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden')"
+                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden')">
+                        <i class="fas fa-graduation-cap text-black text-4xl font-bold"></i>
+                    </div>
+                    <div class="text-left">
+                        <h1 class="text-5xl font-bold text-primary leading-tight">Study Copilot</h1>
+                        <p class="text-secondary text-lg tracking-wide">Engineered for academic excellence</p>
+                    </div>
+                </div>
+
+                <!-- Right: Actions -->
+                <div class="flex items-center gap-3">
+                    <div id="api-status" class="api-status disconnected px-4 py-2 rounded-lg text-sm font-semibold">
+                        <i class="fas fa-wifi mr-2"></i>
+                        <span id="status-text">Disconnected</span>
+                    </div>
+                    <button id="about-btn"
+                        class="glass-effect px-4 py-2 rounded-lg text-primary hover:bg-emerald-400/20 transition-all border border-emerald-400/30 font-semibold text-sm">
+                        About
+                    </button>
+                    <a href="pages/contact.html"
+                        class="glass-effect px-4 py-2 rounded-lg text-primary hover:bg-emerald-400/20 transition-all border border-emerald-400/30 font-semibold text-sm flex items-center">
+                        Contact Us
+                    </a>
+                    <button id="settings-btn"
+                        class="tooltip glass-effect px-3 py-2 rounded-lg text-primary hover:bg-emerald-400/20 transition-all border border-emerald-400/30"
+                        data-tooltip="Settings">
+                        <i class="fas fa-cog text-emerald-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-[70%] mx-auto">
+        <!-- Mode Selection -->
+        <section class="glass-effect rounded-2xl p-6 mb-8">
+            <h2 class="text-2xl font-bold text-primary mb-6 text-center">Choose Your Study Mode</h2>
+            <div id="mode-selection" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button data-mode="chatbot" class="feature-card glass-effect rounded-xl p-6 text-primary"
+                    id="chatbot-btn"><i class="fas fa-comments text-3xl mb-3 text-emerald-400"></i>
+                    <h3 class="text-xl font-semibold mb-2">AI Chatbot</h3>
+                    <p class="text-secondary text-sm">Interactive conversation with AI</p>
+                </button>
+                <button data-mode="questions" class="feature-card glass-effect rounded-xl p-6 text-primary"
+                    id="questions-btn"><i class="fas fa-question-circle text-3xl mb-3 text-emerald-400"></i>
+                    <h3 class="text-xl font-semibold mb-2">Question Generator</h3>
+                    <p class="text-secondary text-sm">Generate practice questions</p>
+                </button>
+                <button data-mode="teacher" class="feature-card glass-effect rounded-xl p-6 text-primary"
+                    id="teacher-btn"><i class="fas fa-chalkboard-teacher text-3xl mb-3 text-emerald-400"></i>
+                    <h3 class="text-xl font-semibold mb-2">Topic Teacher</h3>
+                    <p class="text-secondary text-sm">In-depth topic explanations</p>
+                </button>
+                <button data-mode="summarizer" class="feature-card glass-effect rounded-xl p-6 text-primary"
+                    id="summarizer-btn"><i class="fas fa-compress-alt text-3xl mb-3 text-emerald-400"></i>
+                    <h3 class="text-xl font-semibold mb-2">Summarizer</h3>
+                    <p class="text-secondary text-sm">Condense long texts</p>
+                </button>
+                <button data-mode="notes" class="feature-card glass-effect rounded-xl p-6 text-primary"
+                    id="notes-btn"><i class="fas fa-file-alt text-3xl mb-3 text-emerald-400"></i>
+                    <h3 class="text-xl font-semibold mb-2">Notes Cleaner</h3>
+                    <p class="text-secondary text-sm">Organize raw notes</p>
+                </button>
+                <!-- NEW FEATURE: Roadmap Generator -->
+                <button data-mode="roadmap" class="feature-card glass-effect rounded-xl p-6 text-primary"
+                    id="roadmap-btn"><i class="fas fa-map-signs text-3xl mb-3 text-emerald-400"></i>
+                    <h3 class="text-xl font-semibold mb-2">Roadmap Generator</h3>
+                    <p class="text-secondary text-sm">Create a learning plan</p>
+                </button>
+                <!-- NEW FEATURE: Analogy Generator -->
+                <button data-mode="analogy" class="feature-card glass-effect rounded-xl p-6 text-primary"
+                    id="analogy-btn"><i class="fas fa-lightbulb text-3xl mb-3 text-emerald-400"></i>
+                    <h3 class="text-xl font-semibold mb-2">Analogy Generator</h3>
+                    <p class="text-secondary text-sm">Simplify complex ideas</p>
+                </button>
+                <button data-mode="progress" class="feature-card glass-effect rounded-xl p-6 text-primary"
+                    id="progress-btn"><i class="fas fa-chart-line text-3xl mb-3 text-emerald-400"></i>
+                    <h3 class="text-xl font-semibold mb-2">Progress Tracker</h3>
+                    <p class="text-secondary text-sm">Monitor your learning</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <section class="glass-effect rounded-2xl p-6 min-h-[400px]">
+            <!-- Welcome Screen -->
+            <div id="welcome-mode" class="mode-transition text-center">
+                <div class="max-w-2xl mx-auto">
+                    <div
+                        class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-600 flex items-center justify-center shadow-2xl shadow-emerald-400/40">
+                        <i class="fas fa-brain text-black text-5xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-primary mb-4">Welcome to Your AI Study Assistant</h3>
+                    <p class="text-secondary text-lg mb-6">Select a study mode above to get started.</p>
+                </div>
+            </div>
+
+            <!-- Chatbot Mode -->
+            <div id="chatbot-mode" class="mode-transition hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-primary flex items-center gap-3"><i
+                            class="fas fa-robot text-emerald-400"></i> AI Study Chatbot</h3>
+                    <div class="flex gap-2"><button id="show-history-btn"
+                            class="glass-effect px-3 py-1 rounded-lg text-primary hover:bg-emerald-400/20 text-sm border border-emerald-400/30"><i
+                                class="fas fa-history mr-1 text-emerald-400"></i>History</button><button
+                            id="clear-chat-btn"
+                            class="glass-effect px-3 py-1 rounded-lg text-primary hover:bg-emerald-400/20 text-sm border border-emerald-400/30"><i
+                                class="fas fa-trash mr-1 text-emerald-400"></i>Clear</button></div>
+                </div>
+                <div id="chat-container" class="glass-effect rounded-xl p-4 h-96 overflow-y-auto mb-4 chat-container">
+                </div>
+                <div class="flex gap-2"><input type="text" id="chat-input" placeholder="Ask me anything..."
+                        class="flex-1 rounded-lg px-4 py-3 focus:outline-none transition-all"><button id="send-btn"
+                        class="btn-primary rounded-lg px-6 py-3 text-black font-semibold disabled:opacity-50 disabled:cursor-not-allowed"><i
+                            class="fas fa-paper-plane"></i></button></div>
+            </div>
+
+            <!-- Questions Mode -->
+            <div id="questions-mode" class="mode-transition hidden">
+                <h3 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3"><i
+                        class="fas fa-question-circle text-emerald-400"></i> Question Generator</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-primary font-semibold mb-2">Upload Document (Optional):</label>
+                        <div class="flex gap-2">
+                            <input type="file" id="questions-file-input" accept=".pdf,.html,.htm,.doc,.docx"
+                                class="hidden">
+                            <button id="questions-upload-btn"
+                                class="flex-1 glass-effect border border-emerald-400/50 rounded-lg px-4 py-3 text-primary hover:bg-emerald-400/10 transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-upload"></i><span>Upload PDF, HTML, or Word</span>
+                            </button>
+                            <button id="questions-clear-file-btn"
+                                class="hidden bg-red-500/20 border border-red-400/50 rounded-lg px-4 py-2 text-red-300 hover:bg-red-500/30 transition-all">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <p class="text-secondary text-xs mt-1" id="questions-file-name"></p>
+                    </div>
+                    <div><label for="question-topic" class="block text-primary font-semibold mb-2">Topic:</label><input
+                            type="text" id="question-topic" placeholder="e.g., Photosynthesis, Python loops"
+                            class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label for="difficulty-level" class="block text-primary font-semibold mb-2">Difficulty
+                                Level:</label><select id="difficulty-level"
+                                class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select></div>
+                        <div><label for="question-count" class="block text-primary font-semibold mb-2">Number of
+                                Questions:</label><select id="question-count"
+                                class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                                <option value="5">5 Questions</option>
+                                <option value="10">10 Questions</option>
+                                <option value="15">15 Questions</option>
+                            </select></div>
+                    </div><button id="generate-questions-btn"
+                        class="w-full btn-primary py-3 rounded-lg text-black font-semibold disabled:opacity-50"><i
+                            class="fas fa-magic mr-2"></i>Generate Questions</button>
+                    <div id="questions-output" class="output-content hidden"></div>
+
+                    <!-- Ask Document Section -->
+                    <div class="border-t border-white/10 pt-6 mt-6">
+                        <h4 class="text-lg font-bold text-primary mb-3 flex items-center gap-2">
+                            <i class="fas fa-search-plus text-blue-400"></i> Ask Specific Question
+                        </h4>
+                        <p class="text-secondary text-sm mb-3">Ask a question based purely on the uploaded document.</p>
+                        <div class="flex gap-2 mb-3">
+                            <input type="text" id="doc-question-input" placeholder="e.g., What is the main conclusion?"
+                                class="flex-1 rounded-lg px-4 py-3 focus:outline-none transition-all bg-white/5 border border-white/10 text-white placeholder-white/30 focus:border-blue-400/50">
+                            <button id="ask-doc-btn"
+                                class="btn-glass px-6 py-3 rounded-lg text-blue-300 border border-blue-500/30 hover:bg-blue-500/20 font-semibold transition-all">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div id="doc-qa-output" class="output-content hidden bg-blue-500/10 border-blue-500/20"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teacher Mode -->
+            <div id="teacher-mode" class="mode-transition hidden">
+                <h3 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3"><i
+                        class="fas fa-chalkboard-teacher text-emerald-400"></i> AI Topic Teacher</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-primary font-semibold mb-2">Upload Document (Optional):</label>
+                        <div class="flex gap-2">
+                            <input type="file" id="teacher-file-input" accept=".pdf,.html,.htm,.doc,.docx"
+                                class="hidden">
+                            <button id="teacher-upload-btn"
+                                class="flex-1 glass-effect border border-emerald-400/50 rounded-lg px-4 py-3 text-primary hover:bg-emerald-400/10 transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-upload"></i><span>Upload PDF, HTML, or Word</span>
+                            </button>
+                            <button id="teacher-clear-file-btn"
+                                class="hidden bg-red-500/20 border border-red-400/50 rounded-lg px-4 py-2 text-red-300 hover:bg-red-500/30 transition-all">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <p class="text-secondary text-xs mt-1" id="teacher-file-name"></p>
+                    </div>
+                    <div><label for="teach-topic" class="block text-primary font-semibold mb-2">Topic to
+                            Learn:</label><input type="text" id="teach-topic"
+                            placeholder="e.g., Quantum Computing (or upload a document)"
+                            class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                    </div>
+                    <div><label for="learning-style" class="block text-primary font-semibold mb-2">Learning
+                            Style:</label><select id="learning-style"
+                            class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                            <option value="detailed">Detailed Explanation</option>
+                            <option value="examples">With Real Examples</option>
+                            <option value="simplified">Simplified (ELI5)</option>
+                        </select></div><button id="teach-topic-btn"
+                        class="w-full btn-primary py-3 rounded-lg text-black font-semibold disabled:opacity-50"><i
+                            class="fas fa-graduation-cap mr-2"></i>Start Learning</button>
+                    <div id="teaching-output" class="output-content hidden"></div>
+                </div>
+            </div>
+
+            <!-- Summarizer Mode -->
+            <div id="summarizer-mode" class="mode-transition hidden">
+                <h3 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3"><i
+                        class="fas fa-compress-alt text-emerald-400"></i> AI Summarizer</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-primary font-semibold mb-2">Upload File (Optional):</label>
+                        <div class="flex gap-2">
+                            <input type="file" id="summarizer-file-input" accept=".pdf,.html,.htm,.doc,.docx"
+                                class="hidden">
+                            <button id="summarizer-upload-btn"
+                                class="flex-1 glass-effect border border-emerald-400/50 rounded-lg px-4 py-3 text-primary hover:bg-emerald-400/10 transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-upload"></i><span>Upload PDF, HTML, or Word</span>
+                            </button>
+                            <button id="summarizer-clear-file-btn"
+                                class="hidden bg-red-500/20 border border-red-400/50 rounded-lg px-4 py-2 text-red-300 hover:bg-red-500/30 transition-all">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <p class="text-secondary text-xs mt-1" id="summarizer-file-name"></p>
+                    </div>
+                    <div><label for="text-to-summarize" class="block text-primary font-semibold mb-2">Text to
+                            Summarize:</label><textarea id="text-to-summarize"
+                            placeholder="Paste text here or upload a file..."
+                            class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all h-40 resize-y"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label for="summary-length" class="block text-primary font-semibold mb-2">Summary
+                                Length:</label><select id="summary-length"
+                                class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                                <option value="brief">Brief</option>
+                                <option value="short">Short</option>
+                                <option value="medium">Medium</option>
+                            </select></div>
+                        <div><label for="summary-focus" class="block text-primary font-semibold mb-2">Focus
+                                Area:</label><select id="summary-focus"
+                                class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                                <option value="main-points">Main Points</option>
+                                <option value="key-facts">Key Facts</option>
+                            </select></div>
+                    </div><button id="summarize-btn"
+                        class="w-full btn-primary py-3 rounded-lg text-black font-semibold disabled:opacity-50"><i
+                            class="fas fa-compress mr-2"></i>Summarize Text</button>
+                    <div id="summary-output" class="output-content hidden"></div>
+                </div>
+            </div>
+
+            <!-- Notes Mode -->
+            <div id="notes-mode" class="mode-transition hidden">
+                <h3 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3"><i
+                        class="fas fa-file-alt text-emerald-400"></i> Notes Cleaner</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-primary font-semibold mb-2">Upload File (Optional):</label>
+                        <div class="flex gap-2">
+                            <input type="file" id="notes-file-input" accept=".pdf,.html,.htm,.doc,.docx" class="hidden">
+                            <button id="notes-upload-btn"
+                                class="flex-1 glass-effect border border-emerald-400/50 rounded-lg px-4 py-3 text-primary hover:bg-emerald-400/10 transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-upload"></i><span>Upload PDF, HTML, or Word</span>
+                            </button>
+                            <button id="notes-clear-file-btn"
+                                class="hidden bg-red-500/20 border border-red-400/50 rounded-lg px-4 py-2 text-red-300 hover:bg-red-500/30 transition-all">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <p class="text-secondary text-xs mt-1" id="notes-file-name"></p>
+                    </div>
+                    <div><label for="raw-notes" class="block text-primary font-semibold mb-2">Raw
+                            Notes:</label><textarea id="raw-notes"
+                            placeholder="Paste messy notes here or upload a file..."
+                            class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all h-40 resize-y"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label for="organization-style" class="block text-primary font-semibold mb-2">Organization
+                                Style:</label><select id="organization-style"
+                                class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                                <option value="bullet-points">Bullet Points</option>
+                                <option value="outline">Outline</option>
+                            </select></div>
+                        <div><label for="note-features" class="block text-primary font-semibold mb-2">Additional
+                                Features:</label><select id="note-features"
+                                class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                                <option value="basic">Basic Cleanup</option>
+                                <option value="grammar">Fix Grammar</option>
+                            </select></div>
+                    </div><button id="clean-notes-btn"
+                        class="w-full btn-primary py-3 rounded-lg text-black font-semibold disabled:opacity-50"><i
+                            class="fas fa-broom mr-2"></i>Clean & Organize</button>
+                    <div id="cleaned-notes-output" class="output-content hidden"></div>
+                </div>
+            </div>
+
+            <!-- NEW: Roadmap Mode -->
+            <div id="roadmap-mode" class="mode-transition hidden">
+                <h3 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3"><i
+                        class="fas fa-map-signs text-emerald-400"></i> Roadmap Generator</h3>
+                <div class="space-y-4">
+                    <div><label for="roadmap-topic" class="block text-primary font-semibold mb-2">Topic /
+                            Skill:</label><input type="text" id="roadmap-topic"
+                            placeholder="e.g., Machine Learning, Digital Painting"
+                            class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                    </div>
+                    <div><label for="roadmap-expertise" class="block text-primary font-semibold mb-2">Current Expertise
+                            Level:</label><select id="roadmap-expertise"
+                            class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                            <option value="absolute beginner">Absolute Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select></div><button id="generate-roadmap-btn"
+                        class="w-full btn-primary py-3 rounded-lg text-black font-semibold disabled:opacity-50"><i
+                            class="fas fa-cogs mr-2"></i>Generate Roadmap</button>
+                    <div id="roadmap-output" class="output-content hidden"></div>
+                </div>
+            </div>
+
+            <!-- NEW: Analogy Mode -->
+            <div id="analogy-mode" class="mode-transition hidden">
+                <h3 class="text-2xl font-bold text-primary mb-6 flex items-center gap-3"><i
+                        class="fas fa-lightbulb text-emerald-400"></i> Analogy Generator</h3>
+                <div class="space-y-4">
+                    <div><label for="analogy-concept" class="block text-primary font-semibold mb-2">Complex
+                            Concept:</label><input type="text" id="analogy-concept"
+                            placeholder="e.g., Blockchain, API, General Relativity"
+                            class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                    </div>
+                    <div><label for="analogy-tone" class="block text-primary font-semibold mb-2">Analogy
+                            Style:</label><select id="analogy-tone"
+                            class="w-full rounded-lg px-4 py-3 focus:outline-none transition-all">
+                            <option value="simple and kid-friendly">Simple & Kid-Friendly</option>
+                            <option value="professional and technical">Professional & Technical</option>
+                            <option value="humorous and witty">Humorous & Witty</option>
+                        </select></div><button id="generate-analogy-btn"
+                        class="w-full btn-primary py-3 rounded-lg text-black font-semibold disabled:opacity-50"><i
+                            class="fas fa-retweet mr-2"></i>Generate Analogy</button>
+                    <div id="analogy-output" class="output-content hidden"></div>
+                </div>
+            </div>
+
+            <!-- Progress Mode -->
+            <div id="progress-mode" class="mode-transition hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-primary flex items-center gap-3"><i
+                            class="fas fa-chart-line text-emerald-400"></i> Progress Tracker</h3><button
+                        id="reset-progress-btn"
+                        class="glass-effect px-3 py-1 rounded-lg text-primary hover:bg-emerald-400/20 text-sm border border-emerald-400/30"><i
+                            class="fas fa-redo mr-1 text-emerald-400"></i>Reset</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="glass-effect rounded-xl p-4">
+                        <h4 class="text-sm font-semibold text-secondary mb-2">Total Sessions</h4>
+                        <div class="text-3xl font-bold text-emerald-400" id="total-sessions">0</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-4">
+                        <h4 class="text-sm font-semibold text-secondary mb-2">Study Streak</h4>
+                        <div class="text-3xl font-bold text-emerald-400" id="study-streak">0 days</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-4">
+                        <h4 class="text-sm font-semibold text-secondary mb-2">Topics Learned</h4>
+                        <div class="text-3xl font-bold text-emerald-400" id="topics-learned">0</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-4">
+                        <h4 class="text-sm font-semibold text-secondary mb-2">Time Studied</h4>
+                        <div class="text-3xl font-bold text-emerald-400" id="time-studied">0m</div>
+                    </div>
+                </div>
+                <div class="glass-effect rounded-xl p-4">
+                    <h4 class="text-lg font-semibold text-primary mb-4">Recent Study Sessions</h4>
+                    <div id="study-sessions" class="space-y-3">
+                        <p class="text-secondary text-center py-4">No study sessions yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer, Modals, etc. (omitted for brevity, they are unchanged) -->
+    <!-- Footer -->
+    <footer class="mt-12 max-w-[70%] mx-auto relative z-10 mb-8">
+        <div class="glass-effect rounded-2xl border border-white/10 px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand Section -->
+                <div class="col-span-1 md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-r from-emerald-400 to-blue-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 overflow-hidden relative">
+                            <img src="images/logo.png" alt="Logo" class="w-full h-full object-cover hidden"
+                                onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden')"
+                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden')">
+                            <i class="fas fa-graduation-cap text-black text-lg font-bold"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-primary tracking-tight">Study Copilot</h2>
+                    </div>
+                    <p class="text-secondary text-sm leading-relaxed max-w-sm">
+                        Engineered for academic excellence. Powered by The PenTrix.
+                    </p>
+                    <div class="flex gap-4 pt-2">
+                        <a href="https://github.com/MIHx0" target="_blank"
+                            class="w-10 h-10 rounded-lg bg-white/5 hover:bg-emerald-500/20 flex items-center justify-center text-primary/70 hover:text-emerald-400 transition-all border border-white/10 hover:border-emerald-500/30">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-lg bg-white/5 hover:bg-blue-500/20 flex items-center justify-center text-primary/70 hover:text-blue-400 transition-all border border-white/10 hover:border-blue-500/30">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-lg bg-white/5 hover:bg-sky-500/20 flex items-center justify-center text-primary/70 hover:text-sky-400 transition-all border border-white/10 hover:border-sky-500/30">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links Section 1 -->
+                <div>
+                    <h3 class="text-primary font-bold mb-4">Product</h3>
+                    <ul class="space-y-2 text-sm text-secondary">
+                        <li><a href="pages/features.html" class="hover:text-emerald-400 transition-colors">Features</a>
+                        </li>
+                        <li><a href="pages/demo.html" class="hover:text-emerald-400 transition-colors">Demo Mode</a>
+                        </li>
+                        <li><a href="pages/api.html" class="hover:text-emerald-400 transition-colors">API
+                                Integration</a></li>
+                        <li><a href="pages/changelog.html"
+                                class="hover:text-emerald-400 transition-colors">Changelog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links Section 2 -->
+                <div>
+                    <h3 class="text-primary font-bold mb-4">Legal & Support</h3>
+                    <ul class="space-y-2 text-sm text-secondary">
+                        <li><a href="pages/privacy.html" class="hover:text-emerald-400 transition-colors">Privacy
+                                Policy</a></li>
+                        <li><a href="pages/terms.html" class="hover:text-emerald-400 transition-colors">Terms of
+                                Service</a></li>
+                        <li><a href="pages/docs.html" class="hover:text-emerald-400 transition-colors">Documentation</a>
+                        </li>
+                        <li><a href="pages/contact.html" class="hover:text-emerald-400 transition-colors">Contact Us</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div
+                class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-secondary font-mono">
+                <p>&copy; 2026 AI Study Agent. All rights reserved.</p>
+                <p class="flex items-center gap-2">
+                    Crafted with <i class="fas fa-heart text-red-500 animate-pulse"></i> by
+                    <span class="text-emerald-400 font-bold hover:underline cursor-pointer">MIHx0</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+    <div id="history-modal"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="glass-effect rounded-2xl p-6 max-w-4xl w-full max-h-[80vh] overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-primary flex items-center gap-2"><i
+                        class="fas fa-history text-emerald-400"></i> Chat History</h3><button id="close-history-btn"
+                    class="text-primary hover:text-emerald-400"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div id="history-filter-buttons" class="flex gap-4 mb-4"><button data-filter="all"
+                    class="filter-btn active bg-emerald-500 text-black px-4 py-2 rounded-lg font-semibold">All</button><button
+                    data-filter="today"
+                    class="filter-btn bg-gray-600 text-white px-4 py-2 rounded-lg">Today</button><button
+                    data-filter="week" class="filter-btn bg-gray-600 text-white px-4 py-2 rounded-lg">This
+                    Week</button><button data-filter="month"
+                    class="filter-btn bg-gray-600 text-white px-4 py-2 rounded-lg">This Month</button></div>
+            <div class="flex-1 overflow-y-auto">
+                <div id="history-list" class="space-y-3"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-emerald-400/20"><button id="export-history-btn"
+                    class="bg-emerald-500 hover:bg-emerald-600 px-4 py-2 rounded-lg text-black font-semibold"><i
+                        class="fas fa-download mr-2"></i>Export History</button><button id="clear-all-history-btn"
+                    class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg text-white font-semibold"><i
+                        class="fas fa-trash mr-2"></i>Clear All History</button></div>
+        </div>
+    </div>
+    <div id="conversation-modal"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="glass-effect rounded-2xl p-6 max-w-4xl w-full max-h-[80vh] overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-primary flex items-center" id="conversation-title"><i
+                        class="fas fa-comments text-emerald-400 mr-2"></i> Conversation Details</h3><button
+                    id="close-conversation-btn" class="text-primary hover:text-emerald-400"><i
+                        class="fas fa-times text-xl"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto glass-dark rounded-xl p-4" id="conversation-content"></div>
+            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-emerald-400/20"><button id="continue-chat-btn"
+                    class="bg-emerald-500 hover:bg-emerald-600 px-4 py-2 rounded-lg text-black font-semibold"><i
+                        class="fas fa-reply mr-2"></i>Continue This Chat</button><button id="export-conversation-btn"
+                    class="bg-gray-600 hover:bg-gray-500 px-4 py-2 rounded-lg text-white"><i
+                        class="fas fa-download mr-2"></i>Export</button></div>
+        </div>
+    </div>
+    <div id="settings-modal"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="glass-effect rounded-2xl p-6 max-w-md w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-primary">Settings</h3><button id="close-settings-btn"
+                    class="text-primary hover:text-emerald-400"><i class="fas fa-times"></i></button>
+            </div>
+            <div>
+                <div class="mb-6">
+                    <label class="block text-primary font-semibold mb-2">AI Model (Cerebras)</label>
+                    <div class="relative">
+                        <select id="model-select"
+                            class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-primary focus:border-emerald-500 focus:outline-none appearance-none cursor-pointer">
+                            <!-- Populated by JS -->
+                        </select>
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 pointer-events-none">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <p class="text-secondary text-xs mt-2" id="model-desc">Select the AI model for generation.</p>
+                </div>
+
+                <label class="block text-primary font-semibold mb-3">Interface Theme</label>
+                <div id="theme-grid" class="grid grid-cols-2 md:grid-cols-5 gap-2">
+                    <button data-theme-btn="glass"
+                        class="theme-btn h-16 rounded-lg bg-gray-900 border border-emerald-500/50 relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-[#0f172a] to-[#064e3b] opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10 text-xs font-bold text-white shadow-sm">Glass</span>
+                    </button>
+                    <button data-theme-btn="light"
+                        class="theme-btn h-16 rounded-lg bg-white border border-gray-300 relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-white to-gray-200 opacity-90 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10 text-xs font-bold text-gray-800 shadow-sm">Light</span>
+                    </button>
+                    <button data-theme-btn="midnight"
+                        class="theme-btn h-16 rounded-lg bg-black border border-indigo-500/30 relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-gray-900 to-black opacity-90 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10 text-xs font-bold text-indigo-100 shadow-sm">Midnight</span>
+                    </button>
+                    <button data-theme-btn="ocean"
+                        class="theme-btn h-16 rounded-lg bg-blue-900 border border-blue-500/30 relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-[#082f49] to-[#0e7490] opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10 text-xs font-bold text-white shadow-sm">Ocean</span>
+                    </button>
+                    <button data-theme-btn="forest"
+                        class="theme-btn h-16 rounded-lg bg-green-900 border border-green-500/30 relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-[#022c22] to-[#14532d] opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10 text-xs font-bold text-white shadow-sm">Forest</span>
+                    </button>
+                    <button data-theme-btn="sunset"
+                        class="theme-btn h-16 rounded-lg bg-purple-900 border border-pink-500/30 relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-[#2e1065] to-[#db2777] opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10 text-xs font-bold text-white shadow-sm">Sunset</span>
+                    </button>
+                    <button data-theme-btn="lavender"
+                        class="theme-btn h-16 rounded-lg bg-indigo-900 border border-violet-500/30 relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-[#312e81] to-[#6366f1] opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10 text-xs font-bold text-white shadow-sm">Lavender</span>
+                    </button>
+                    <button data-theme-btn="nebula"
+                        class="theme-btn h-16 rounded-lg bg-purple-950 border border-fuchsia-500/30 relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-[#2e022d] to-[#4a044e] opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10 text-xs font-bold text-fuchsia-100 shadow-sm">Nebula</span>
+                    </button>
+                    <button data-theme-btn="aurora"
+                        class="theme-btn h-16 rounded-lg bg-teal-950 border border-teal-500/30 relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-[#042f2e] to-[#115e59] opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <span class="relative z-10 text-xs font-bold text-teal-100 shadow-sm">Aurora</span>
+                    </button>
+                    <button data-theme-btn="cyber"
+                        class="theme-btn h-16 rounded-lg bg-black border border-yellow-500/50 relative overflow-hidden group">
+                        <div
+                            class="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,_#202020,_#000000_80%)] opacity-100">
+                        </div>
+                        <span class="relative z-10 text-xs font-bold text-yellow-400 shadow-sm font-mono">CYBER</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 space-y-3">
+                <button id="change-api-key-btn"
+                    class="w-full bg-emerald-500 hover:bg-emerald-600 rounded-lg py-2 text-black font-semibold shadow-lg shadow-emerald-500/20 transition-all">
+                    <i class="fas fa-key mr-2"></i>Change API Key
+                </button>
+                <button id="export-data-btn"
+                    class="w-full bg-white/5 hover:bg-white/10 rounded-lg py-2 text-primary border border-white/10 transition-all">
+                    <i class="fas fa-download mr-2"></i>Export Study Data
+                </button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- About Modal (Moved Out) -->
+    <div id="about-modal"
+        class="fixed inset-0 bg-black/60 backdrop-blur-md z-[60] hidden items-center justify-center p-4">
+        <div
+            class="glass-effect rounded-2xl p-8 max-w-5xl w-full relative border border-white/10 shadow-2xl overflow-hidden">
+            <button id="close-about-btn"
+                class="absolute top-4 right-4 text-primary hover:text-emerald-400 transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div id="about-content">
+                <!-- Content injected by js/main.js -->
+            </div>
+        </div>
+    </div>
+    <div id="toast-message" class="fixed top-5 right-5 z-[100] transition-transform duration-300 translate-x-[150%]">
+    </div>
+</body>
+
+</html>
