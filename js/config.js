@@ -55,7 +55,7 @@ export const SYSTEM_PROMPTS = {
 };
 
 export const CONSTANTS = {
-    DEFAULT_MODEL_CEREBRAS: "llama-3.3-70b",
+    DEFAULT_MODEL_CEREBRAS: "gpt-oss-120b",
     DEFAULT_MODEL_GEMINI: "gemini-1.5-flash",
     STORAGE_KEYS: {
         CEREBRAS_KEY: 'cerebras-api-key',
@@ -66,9 +66,7 @@ export const CONSTANTS = {
     THEMES: ['glass', 'light', 'midnight', 'ocean', 'forest', 'sunset', 'lavender', 'nebula', 'aurora', 'cyber'],
     MODELS: [
         { id: 'llama3.1-8b', name: 'Llama 3.1 8B', type: 'production', speed: 'Fast (~2200 t/s)', recommended: false },
-        { id: 'llama-3.3-70b', name: 'Llama 3.3 70B', type: 'production', speed: ' Balanced (~2100 t/s)', recommended: true },
-        { id: 'gpt-oss-120b', name: 'OpenAI GPT OSS 120B', type: 'production', speed: 'Smart (~3000 t/s)', recommended: false },
-        { id: 'qwen-3-32b', name: 'Qwen 3 32B', type: 'production', speed: 'Fast (~2600 t/s)', recommended: false },
+        { id: 'gpt-oss-120b', name: 'OpenAI GPT OSS 120B', type: 'production', speed: 'Smart (~3000 t/s)', recommended: true },
         { id: 'qwen-3-235b-a22b-instruct-2507', name: 'Qwen 3 235B (Preview)', type: 'preview', speed: 'Deep (~1400 t/s)', recommended: false },
         { id: 'zai-glm-4.7', name: 'Z.ai GLM 4.7 (Preview)', type: 'preview', speed: 'Huge (~1000 t/s)', recommended: false }
     ]
