@@ -12,23 +12,18 @@ export const ApiService = {
     Cerebras: {
         connect: async (apiKey) => {
             try {
-                // Use default for connection test
-                const model = 'llama-3.3-70b';
-                const response = await fetch('https://api.cerebras.ai/v1/chat/completions', {
-                    method: 'POST',
+                // Use /v1/models (GET) — lightweight key validation, zero tokens consumed
+                const response = await fetch('https://api.cerebras.ai/v1/models', {
+                    method: 'GET',
                     headers: {
-                        'Content-Type': 'application/json',
                         'Authorization': `Bearer ${apiKey}`
-                    },
-                    body: JSON.stringify({
-                        model: model,
-                        messages: [{ role: 'user', content: 'Connection Test' }],
-                        max_tokens: 5
-                    })
+                    }
                 });
 
                 if (!response.ok) {
-                    throw new Error(`Cerebras API connection failed: ${response.statusText}`);
+                    const errorData = await response.json().catch(() => ({}));
+                    const msg = errorData.error?.message || errorData.message || `HTTP ${response.status}`;
+                    throw new Error(msg);
                 }
                 return true;
             } catch (error) {
@@ -45,8 +40,7 @@ export const ApiService = {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${apiKey}`,
-                        'User-Agent': 'Study-Buddy/2.0'
+                        'Authorization': `Bearer ${apiKey}`
                     },
                     body: JSON.stringify({
                         model: model,
@@ -54,8 +48,9 @@ export const ApiService = {
                             { role: 'system', content: systemInstruction },
                             { role: 'user', content: prompt }
                         ],
-                        temperature: 0.7,
-                        max_tokens: 4000,
+                        temperature: 0,
+                        max_completion_tokens: -1,
+                        top_p: 1,
                         stream: false
                     })
                 });
