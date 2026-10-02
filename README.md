@@ -89,27 +89,32 @@ npx http-server .
 
 ```
 Study-Copilot/
-├── index.html              # Main Application Entry
-├── README.md               # Documentation
-├── style.css               # (Deprecated/Merged into Tailwind)
-├── js/                     # Core Logic
-│   ├── main.js             # App Initialization & Event Wiring
-│   ├── config.js           # Constants, Prompts & Branding
-│   ├── state.js            # Custom State Management System
-│   ├── nav.js              # Navigation Controller
-│   ├── features/           # Feature Modules
-│   │   ├── chatbot.js      # AI Chat Interface
-│   │   ├── tools.js        # Teacher, Quiz, & Summarizer Logic
-│   │   ├── history.js      # LocalStorage History Manager
-│   │   └── file-utils.js   # PDF/Doc Parsing Utilities
-│   ├── services/           # Backend Services
-│   │   ├── api.js          # Cerebras & Gemini Integration
-│   │   └── storage.js      # Secure Local Persistence
-│   └── ui/                 # UI Components
-│       ├── dom.js          # DOM Manipulation Helpers
-│       ├── modal.js        # Accessible Modal System
-│       └── theme.js        # Dynamic Theme Switcher
-└── images/                 # Assets (Logos, Icons)
+├── index.html              # Main application entry
+├── sw.js                   # Service worker (offline caching, PWA)
+├── manifest.json           # PWA manifest
+├── LICENSE                 # MIT license
+├── README.md                # This file
+├── css/                    # Stylesheets (variables, base, layout, components, markdown, animations)
+├── images/                 # Logo + profile artwork
+├── pages/                  # Static pages: demo, docs, api, features, changelog, privacy, terms, contact
+└── js/                     # Core logic (ES modules)
+    ├── main.js             # App initialization & event wiring
+    ├── config.js           # Constants, system prompts & branding
+    ├── state.js            # Custom state management
+    ├── features/
+    │   ├── chatbot.js      # AI chat interface (+ Markdown chat export)
+    │   ├── tools.js        # Teacher, quiz, summarizer, notes, roadmap, analogy
+    │   ├── history.js      # LocalStorage conversation history
+    │   └── progress.js     # Study streak / session tracker
+    ├── services/
+    │   ├── api.js          # Cerebras & Gemini integration
+    │   ├── file-processor.js # PDF / HTML / Word text extraction
+    │   └── storage.js      # LocalStorage persistence wrapper
+    └── ui/
+        ├── dom.js          # DOM helpers (markdown render, HTML escaping)
+        ├── modal.js        # Modal system
+        ├── theme.js        # 10-theme manager
+        └── toast.js        # Toast notifications
 ```
 
 ---

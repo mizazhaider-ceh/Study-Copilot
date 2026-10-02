@@ -56,7 +56,7 @@ export const SYSTEM_PROMPTS = {
 
 export const CONSTANTS = {
     DEFAULT_MODEL_CEREBRAS: "gpt-oss-120b",
-    DEFAULT_MODEL_GEMINI: "gemini-1.5-flash",
+    DEFAULT_MODEL_GEMINI: "gemini-2.5-flash",
     STORAGE_KEYS: {
         CEREBRAS_KEY: 'cerebras-api-key',
         GEMINI_KEY: 'gemini-api-key',

@@ -1,19 +1,30 @@
-const CACHE_NAME = 'study-copilot-v2.3';
+const CACHE_NAME = 'study-copilot-v2.4';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
+    './manifest.json',
     './images/logo.png',
+    './images/profile.png',
+    './css/animations.css',
+    './css/base.css',
+    './css/components.css',
+    './css/layout.css',
+    './css/markdown.css',
+    './css/variables.css',
     './js/main.js',
     './js/config.js',
     './js/state.js',
     './js/features/chatbot.js',
     './js/features/tools.js',
     './js/features/history.js',
+    './js/features/progress.js',
     './js/services/api.js',
+    './js/services/file-processor.js',
     './js/services/storage.js',
     './js/ui/dom.js',
     './js/ui/modal.js',
-    './js/ui/theme.js'
+    './js/ui/theme.js',
+    './js/ui/toast.js'
 ];
 
 // Install Event: Cache Core Assets

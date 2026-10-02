@@ -37,6 +37,10 @@ export const ProgressTracker = {
 
         progress.totalSessions++;
 
+        // Rough study-time accounting: +1 minute per completed session
+        // (studyTime is displayed as total minutes studied)
+        progress.studyTime = (progress.studyTime || 0) + 1;
+
         // Add Topic if unique
         if (topic && !progress.topicsLearned.includes(topic)) {
             progress.topicsLearned.push(topic);

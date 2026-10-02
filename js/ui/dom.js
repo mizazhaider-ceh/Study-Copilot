@@ -6,6 +6,21 @@
 import { Toast } from './toast.js';
 
 export const DOM = {
+    /**
+     * Escape HTML special chars so user-supplied text can never
+     * break out of its container and execute as markup/script (XSS).
+     */
+    escapeHTML: (text) => {
+        if (text === null || text === undefined) return '';
+        return String(text).replace(/[&<>"']/g, (char) => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#x27;',
+        }[char]));
+    },
+
     setLoading: (button, outputElement, isLoading, loadingText = 'Generating response...') => {
         if (button) button.disabled = isLoading;
         if (outputElement) {

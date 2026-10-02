@@ -78,10 +78,10 @@ export const HistoryFeature = {
         listEl.innerHTML = filtered.map(conv => `
             <div class="history-item glass-effect-hover rounded-lg p-4 cursor-pointer mb-2 border border-white/5 hover:border-emerald-400/30 transition-all" data-id="${conv.id}">
                 <div class="flex justify-between items-start mb-2">
-                    <h4 class="text-white font-semibold text-lg">${conv.title}</h4>
+                    <h4 class="text-white font-semibold text-lg">${DOM.escapeHTML(conv.title)}</h4>
                     <span class="text-emerald-400 text-sm font-medium">${conv.messages.length} msgs</span>
                 </div>
-                <div class="conversation-preview text-white/70 text-sm mb-2 truncate">${conv.messages.at(-1)?.message || '...'}</div>
+                <div class="conversation-preview text-white/70 text-sm mb-2 truncate">${DOM.escapeHTML(conv.messages.at(-1)?.message || '...')}</div>
                 <div class="text-xs text-white/50">${new Date(conv.lastActivity).toLocaleString()}</div>
             </div>
         `).join('');
@@ -101,14 +101,14 @@ export const HistoryFeature = {
         const content = document.getElementById('conversation-content');
         const title = document.getElementById('conversation-title');
 
-        if (title) title.innerHTML = `<i class="fas fa-comments text-emerald-400 mr-2"></i> ${conversation.title}`;
+        if (title) title.innerHTML = `<i class="fas fa-comments text-emerald-400 mr-2"></i> ${DOM.escapeHTML(conversation.title)}`;
 
         if (content) {
             content.innerHTML = conversation.messages.map(msg => `
                 <div class="mb-4 ${msg.type === 'user' ? 'text-right' : 'text-left'}">
                     <span class="text-xs text-white/40 block mb-1">${new Date(msg.timestamp).toLocaleTimeString()}</span>
                     <div class="inline-block p-3 rounded-lg ${msg.type === 'user' ? 'bg-emerald-600/30 border border-emerald-500/30' : 'bg-gray-700/50 border border-white/10'} text-white">
-                        ${DOM.renderMarkdown(msg.message)}
+                        ${msg.type === 'user' ? DOM.escapeHTML(msg.message) : DOM.renderMarkdown(msg.message)}
                     </div>
                 </div>
             `).join('');

@@ -6,6 +6,7 @@
 import { State } from '../state.js';
 import { ApiService } from '../services/api.js';
 import { HistoryFeature } from './history.js';
+import { Toast } from '../ui/toast.js';
 import { DOM } from '../ui/dom.js';
 
 export const Chatbot = {
@@ -13,12 +14,17 @@ export const Chatbot = {
         const sendBtn = document.getElementById('send-btn');
         const input = document.getElementById('chat-input');
         const clearBtn = document.getElementById('clear-chat-btn');
+        const exportBtn = document.getElementById('export-chat-btn');
 
         if (sendBtn && input) {
             sendBtn.addEventListener('click', Chatbot.sendMessage);
             input.addEventListener('keypress', (e) => {
                 if (e.key === 'Enter') Chatbot.sendMessage();
             });
+        }
+
+        if (exportBtn) {
+            exportBtn.addEventListener('click', Chatbot.exportCurrentChat);
         }
 
         if (clearBtn) {
@@ -115,8 +121,44 @@ export const Chatbot = {
         }
     },
 
-    appendMessage: (text, type) => {
-        const container = document.getElementById('chat-container');
+    exportCurrentChat: () => {
+        const sessionId = sessionStorage.getItem('currentChatSession');
+        const history = sessionId ? State.getState().progress.conversationHistory[sessionId] : null;
+
+        if (!history || history.messages.length === 0) {
+            Toast.show('Nothing to export yet. Start a conversation first.', 'info');
+            return;
+        }
+
+        const lines = [
+            `# Study Copilot Chat Export`,
+            ``,
+            `Exported: ${new Date().toLocaleString()}`,
+            `Messages: ${history.messages.length}`,
+            ``,
+            `---`,
+            ``
+        ];
+
+        history.messages.forEach(msg => {
+            const label = msg.type === 'user' ? 'You' : 'Study Copilot';
+            const time = new Date(msg.timestamp).toLocaleTimeString();
+            lines.push(`## ${label} (${time})`, ``, msg.message, ``, `---`, ``);
+        });
+
+        const blob = new Blob([lines.join('\n')], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `study-chat-${new Date().toISOString().slice(0, 10)}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        Toast.show('Chat exported as Markdown.', 'success');
+    },
+
+    appendMessage: (text, type) => {        const container = document.getElementById('chat-container');
         container.insertAdjacentHTML('beforeend', Chatbot.createMessageHTML(text, type));
         container.scrollTop = container.scrollHeight;
         if (window.Prism) Prism.highlightAll();
@@ -134,7 +176,7 @@ export const Chatbot = {
             ? 'chat-bubble-user'
             : `chat-bubble-ai ${isError ? 'error' : ''}`;
 
-        const content = isUser ? text : DOM.renderMarkdown(text);
+        const content = isUser ? DOM.escapeHTML(text) : DOM.renderMarkdown(text);
 
         // Add markdown-content class for rich styling of AI responses
         const contentClass = isUser ? 'message-content leading-relaxed' : 'message-content markdown-content leading-relaxed';

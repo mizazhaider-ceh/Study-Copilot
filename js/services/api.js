@@ -5,7 +5,7 @@
  */
 
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { SYSTEM_PROMPTS } from '../config.js';
+import { SYSTEM_PROMPTS, CONSTANTS } from '../config.js';
 
 export const ApiService = {
 
@@ -49,7 +49,6 @@ export const ApiService = {
                             { role: 'user', content: prompt }
                         ],
                         temperature: 0,
-                        max_completion_tokens: -1,
                         top_p: 1,
                         stream: false
                     })
@@ -73,7 +72,7 @@ export const ApiService = {
         connect: async (apiKey) => {
             try {
                 const testGenAI = new GoogleGenerativeAI(apiKey);
-                const model = testGenAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+                const model = testGenAI.getGenerativeModel({ model: CONSTANTS.DEFAULT_MODEL_GEMINI });
                 await model.generateContent("Connection Test");
                 return true;
             } catch (error) {
@@ -89,7 +88,7 @@ export const ApiService = {
 
                 // Gemini 1.5 Flash supports system instructions via systemInstruction param or prepended text
                 const model = genAI.getGenerativeModel({
-                    model: "gemini-1.5-flash",
+                    model: CONSTANTS.DEFAULT_MODEL_GEMINI,
                     systemInstruction: systemInstruction
                 });
 
